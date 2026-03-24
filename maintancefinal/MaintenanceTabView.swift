@@ -20,7 +20,7 @@ struct MaintenanceTabView: View {
                 profileTab
             }
         }
-        .tint(.appOrange)
+        .tint(Color.appOrange)
     }
 
     // MARK: - Profile Tab
@@ -84,7 +84,7 @@ struct MaintenanceTabView: View {
             Divider().frame(height: 40)
             statCell(value: "\(inProg)",    label: "In Progress", icon: "wrench.fill",          color: .purple)
             Divider().frame(height: 40)
-            statCell(value: "\(total)",     label: "Total Tasks", icon: "list.clipboard.fill",  color: .appOrange)
+            statCell(value: "\(total)",     label: "Total Tasks", icon: "list.clipboard.fill",  color: Color.appOrange)
         }
         .padding(.vertical, 16)
         .background(Color.appCardBg)
@@ -96,8 +96,8 @@ struct MaintenanceTabView: View {
     private func statCell(value: String, label: String, icon: String, color: Color) -> some View {
         VStack(spacing: 4) {
             Image(systemName: icon).font(.system(size: 18)).foregroundStyle(color)
-            Text(value).font(.title3.weight(.bold)).foregroundStyle(.appTextPrimary)
-            Text(label).font(.system(size: 10)).foregroundStyle(.appTextSecondary)
+            Text(value).font(.title3.weight(.bold)).foregroundColor(Color.appTextPrimary)
+            Text(label).font(.system(size: 10)).foregroundColor(Color.appTextSecondary)
         }
         .frame(maxWidth: .infinity)
     }

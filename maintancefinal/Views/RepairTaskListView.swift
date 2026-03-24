@@ -58,7 +58,7 @@ struct RepairTaskListView: View {
         } label: {
             Text(label)
                 .font(.system(size: 12, weight: .medium))
-                .foregroundStyle(isSelected ? .white : .appTextSecondary)
+                .foregroundStyle(isSelected ? .white : Color.appTextSecondary)
                 .padding(.horizontal, 14)
                 .padding(.vertical, 7)
                 .background(isSelected ? Color.appOrange : Color.appCardBg, in: Capsule())
@@ -86,7 +86,7 @@ struct RepairTaskListView: View {
     private var notificationBell: some View {
         ZStack(alignment: .topTrailing) {
             Image(systemName: "bell.fill")
-                .foregroundStyle(.appOrange)
+                .foregroundStyle(Color.appOrange)
             Circle()
                 .fill(Color.red)
                 .frame(width: 14, height: 14)
@@ -104,7 +104,7 @@ struct RepairTaskListView: View {
             Image(systemName: "number").font(.caption2)
             Text("\(viewModel.filteredTasks.count)").font(.caption.weight(.bold))
         }
-        .foregroundStyle(.appOrange)
+        .foregroundStyle(Color.appOrange)
         .padding(.horizontal, 10).padding(.vertical, 5)
         .background(Color.appOrange.opacity(0.1), in: Capsule())
     }
@@ -116,7 +116,7 @@ struct RepairTaskListView: View {
                 .font(.system(size: 52, weight: .light))
                 .foregroundStyle(Color.appOrange.opacity(0.3))
             Text("No repair tasks")
-                .font(.subheadline).foregroundStyle(.appTextSecondary)
+                .font(.subheadline).foregroundStyle(Color.appTextSecondary)
             Spacer()
         }
         .frame(maxWidth: .infinity)
@@ -139,7 +139,7 @@ struct RepairTaskCard: View {
                     VStack(alignment: .leading, spacing: 3) {
                         Text(task.title)
                             .font(.system(size: 15, weight: .semibold))
-                            .foregroundStyle(.appTextPrimary)
+                            .foregroundStyle(Color.appTextPrimary)
                             .lineLimit(1)
                         if let v = vehicle {
                             HStack(spacing: 4) {
@@ -147,7 +147,7 @@ struct RepairTaskCard: View {
                                 Text("•").font(.caption)
                                 Text(v.licensePlate).font(.caption)
                             }
-                            .foregroundStyle(.appTextSecondary)
+                            .foregroundStyle(Color.appTextSecondary)
                         }
                     }
                     Spacer()
@@ -175,7 +175,7 @@ struct RepairTaskCard: View {
                         Text(task.dueDate.formatted(.dateTime.month(.abbreviated).day()))
                             .font(.caption2)
                     }
-                    .foregroundStyle(.appTextSecondary)
+                    .foregroundStyle(Color.appTextSecondary)
                 }
 
                 // Under maintenance countdown

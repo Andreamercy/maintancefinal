@@ -37,10 +37,10 @@ struct PartsRequestSheet: View {
         VStack(alignment: .leading, spacing: 6) {
             Text(task.title)
                 .font(.subheadline.weight(.semibold))
-                .foregroundStyle(.appTextPrimary)
+                .foregroundStyle(Color.appTextPrimary)
             Text("Inventory requirements below. Add any additional parts needed and submit to admin.")
                 .font(.caption)
-                .foregroundStyle(.appTextSecondary)
+                .foregroundStyle(Color.appTextSecondary)
         }
         .padding(14)
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -76,7 +76,7 @@ struct PartsRequestSheet: View {
     private func sectionHeader(_ title: String) -> some View {
         Text(title.uppercased())
             .font(.caption.weight(.bold))
-            .foregroundStyle(.appTextSecondary)
+            .foregroundStyle(Color.appTextSecondary)
             .kerning(1)
             .padding(.horizontal, 16)
             .padding(.vertical, 10)
@@ -89,13 +89,13 @@ struct PartsRequestSheet: View {
                 .fill(item.isAvailable ? Color.green : Color.red)
                 .frame(width: 8, height: 8)
             VStack(alignment: .leading, spacing: 2) {
-                Text(item.name).font(.subheadline).foregroundStyle(.appTextPrimary)
-                Text(item.partNumber).font(.system(size: 10, design: .monospaced)).foregroundStyle(.appTextSecondary)
+                Text(item.name).font(.subheadline).foregroundStyle(Color.appTextPrimary)
+                Text(item.partNumber).font(.system(size: 10, design: .monospaced)).foregroundStyle(Color.appTextSecondary)
             }
             Spacer()
             Text("x\(item.quantity)")
                 .font(.caption.weight(.medium))
-                .foregroundStyle(.appTextSecondary)
+                .foregroundStyle(Color.appTextSecondary)
             Text(item.isAvailable ? "Available" : "Missing")
                 .font(.system(size: 10, weight: .bold))
                 .foregroundStyle(.white)
@@ -122,10 +122,10 @@ struct PartsRequestSheet: View {
                 } label: {
                     HStack {
                         Text(part.wrappedValue.name.isEmpty ? "Select part…" : part.wrappedValue.name)
-                            .foregroundStyle(part.wrappedValue.name.isEmpty ? .appTextSecondary : .appTextPrimary)
+                            .foregroundStyle(part.wrappedValue.name.isEmpty ? Color.appTextSecondary : Color.appTextPrimary)
                             .font(.subheadline)
                         Spacer()
-                        Image(systemName: "chevron.down").font(.caption).foregroundStyle(.appTextSecondary)
+                        Image(systemName: "chevron.down").font(.caption).foregroundStyle(Color.appTextSecondary)
                     }
                     .padding(.horizontal, 12).padding(.vertical, 10)
                     .background(Color.appSurface, in: RoundedRectangle(cornerRadius: 8))
@@ -141,7 +141,7 @@ struct PartsRequestSheet: View {
                     Button {
                         part.isFromDropdown.wrappedValue = true
                     } label: {
-                        Image(systemName: "list.bullet").foregroundStyle(.appOrange)
+                        Image(systemName: "list.bullet").foregroundStyle(Color.appOrange)
                     }
                 }
             }
@@ -183,7 +183,7 @@ struct PartsRequestSheet: View {
         } label: {
             Label("Add Required Part", systemImage: "plus.circle.fill")
                 .font(.subheadline.weight(.medium))
-                .foregroundStyle(.appOrange)
+                .foregroundStyle(Color.appOrange)
                 .frame(maxWidth: .infinity)
                 .frame(height: 44)
                 .background(Color.appOrange.opacity(0.08), in: RoundedRectangle(cornerRadius: 12))

@@ -46,13 +46,13 @@ struct RepairTaskDetailView: View {
                 VStack(alignment: .leading, spacing: 4) {
                     Text(viewModel.task.title)
                         .font(.system(size: 19, weight: .bold))
-                        .foregroundStyle(.appTextPrimary)
+                        .foregroundStyle(Color.appTextPrimary)
                     HStack(spacing: 6) {
                         Image(systemName: "person.fill").font(.caption2)
                         Text(viewModel.task.assignedBy)
                             .font(.caption)
                     }
-                    .foregroundStyle(.appTextSecondary)
+                    .foregroundStyle(Color.appTextSecondary)
                 }
                 Spacer()
                 priorityBadge(viewModel.task.priority)
@@ -60,13 +60,13 @@ struct RepairTaskDetailView: View {
 
             Text(viewModel.task.description)
                 .font(.subheadline)
-                .foregroundStyle(.appTextSecondary)
+                .foregroundStyle(Color.appTextSecondary)
                 .fixedSize(horizontal: false, vertical: true)
 
             HStack(spacing: 16) {
                 Label(viewModel.task.dueDate.formatted(.dateTime.month(.abbreviated).day().hour().minute()), systemImage: "calendar.badge.clock")
                     .font(.caption)
-                    .foregroundStyle(.appTextSecondary)
+                    .foregroundStyle(Color.appTextSecondary)
                 Spacer()
             }
         }
@@ -84,7 +84,7 @@ struct RepairTaskDetailView: View {
         return VStack(alignment: .leading, spacing: 10) {
             Label("VEHICLE", systemImage: "car.fill")
                 .font(.caption.weight(.bold))
-                .foregroundStyle(.appTextSecondary)
+                .foregroundStyle(Color.appTextSecondary)
                 .kerning(1)
 
             if let v = v {
@@ -95,24 +95,24 @@ struct RepairTaskDetailView: View {
                         .overlay(
                             Image(systemName: "car.fill")
                                 .font(.title2)
-                                .foregroundStyle(.appOrange)
+                                .foregroundStyle(Color.appOrange)
                         )
                     VStack(alignment: .leading, spacing: 2) {
-                        Text(v.name).font(.subheadline.weight(.semibold)).foregroundStyle(.appTextPrimary)
-                        Text("\(v.model) • \(v.licensePlate)").font(.caption).foregroundStyle(.appTextSecondary)
+                        Text(v.name).font(.subheadline.weight(.semibold)).foregroundStyle(Color.appTextPrimary)
+                        Text("\(v.model) • \(v.licensePlate)").font(.caption).foregroundStyle(Color.appTextSecondary)
                         Text("VIN: \(v.vin)").font(.system(size: 10, design: .monospaced)).foregroundStyle(Color(red: 0.65, green: 0.65, blue: 0.68))
-                        Text("Odometer: \(Int(v.odometer)) km").font(.caption2).foregroundStyle(.appTextSecondary)
+                        Text("Odometer: \(Int(v.odometer)) km").font(.caption2).foregroundStyle(Color.appTextSecondary)
                     }
                     Spacer()
                 }
 
                 VStack(alignment: .leading, spacing: 4) {
-                    Text("Previous Repairs").font(.caption.weight(.medium)).foregroundStyle(.appTextSecondary)
+                    Text("Previous Repairs").font(.caption.weight(.medium)).foregroundStyle(Color.appTextSecondary)
                     HStack(spacing: 8) {
                         ForEach(["Brake Check", "Oil Change", "Tyre Rot."], id: \.self) { item in
                             Text(item)
                                 .font(.system(size: 10, weight: .medium))
-                                .foregroundStyle(.appOrange)
+                                .foregroundStyle(Color.appOrange)
                                 .padding(.horizontal, 8).padding(.vertical, 4)
                                 .background(Color.appOrange.opacity(0.1), in: Capsule())
                         }
@@ -141,14 +141,14 @@ struct RepairTaskDetailView: View {
                     if status == .underMaintenance {
                         Text(viewModel.dueCountdown)
                             .font(.caption)
-                            .foregroundStyle(.appTextSecondary)
+                            .foregroundStyle(Color.appTextSecondary)
                     } else if status == .partsReady {
                         Text("All parts available — you can start work now")
                             .font(.caption)
-                            .foregroundStyle(.appTextSecondary)
+                            .foregroundStyle(Color.appTextSecondary)
                     } else if status == .repairDone, let done = viewModel.task.completedAt {
                         Text("Completed " + done.formatted(.dateTime.month(.abbreviated).day().hour().minute()))
-                            .font(.caption).foregroundStyle(.appTextSecondary)
+                            .font(.caption).foregroundStyle(Color.appTextSecondary)
                     }
                 }
                 Spacer()
@@ -167,7 +167,7 @@ struct RepairTaskDetailView: View {
             HStack {
                 Label("INVENTORY REQUIREMENTS", systemImage: "shippingbox.fill")
                     .font(.caption.weight(.bold))
-                    .foregroundStyle(.appTextSecondary)
+                    .foregroundStyle(Color.appTextSecondary)
                     .kerning(1)
                 Spacer()
                 let allAvail = viewModel.task.inventoryRequirements.allSatisfy { $0.isAvailable }
@@ -185,16 +185,16 @@ struct RepairTaskDetailView: View {
 
             if viewModel.task.inventoryRequirements.isEmpty {
                 Text("No inventory requirements listed")
-                    .font(.caption).foregroundStyle(.appTextSecondary)
+                    .font(.caption).foregroundStyle(Color.appTextSecondary)
             } else {
                 ForEach(viewModel.task.inventoryRequirements) { item in
                     HStack(spacing: 10) {
                         Circle()
                             .fill(item.isAvailable ? Color.green : Color.red)
                             .frame(width: 8, height: 8)
-                        Text(item.name).font(.subheadline).foregroundStyle(.appTextPrimary)
+                        Text(item.name).font(.subheadline).foregroundStyle(Color.appTextPrimary)
                         Spacer()
-                        Text("x\(item.quantity)").font(.caption.weight(.medium)).foregroundStyle(.appTextSecondary)
+                        Text("x\(item.quantity)").font(.caption.weight(.medium)).foregroundStyle(Color.appTextSecondary)
                         Text(item.partNumber)
                             .font(.system(size: 10, design: .monospaced))
                             .foregroundStyle(Color(red: 0.65, green: 0.65, blue: 0.68))
@@ -206,9 +206,9 @@ struct RepairTaskDetailView: View {
                 Divider()
                 HStack {
                     VStack(alignment: .leading, spacing: 3) {
-                        Text("Parts Request").font(.caption.weight(.medium)).foregroundStyle(.appTextSecondary)
+                        Text("Parts Request").font(.caption.weight(.medium)).foregroundStyle(Color.appTextSecondary)
                         Text("\(req.items.count) item(s) • " + req.status.rawValue)
-                            .font(.caption).foregroundStyle(.appTextPrimary)
+                            .font(.caption).foregroundStyle(Color.appTextPrimary)
                     }
                     Spacer()
                     Text(req.status.rawValue)
@@ -231,7 +231,7 @@ struct RepairTaskDetailView: View {
         VStack(alignment: .leading, spacing: 12) {
             Label("HISTORY", systemImage: "clock.arrow.circlepath")
                 .font(.caption.weight(.bold))
-                .foregroundStyle(.appTextSecondary)
+                .foregroundStyle(Color.appTextSecondary)
                 .kerning(1)
 
             ForEach(viewModel.task.history.reversed()) { entry in
@@ -245,8 +245,8 @@ struct RepairTaskDetailView: View {
                                 .foregroundStyle(entry.color)
                         )
                     VStack(alignment: .leading, spacing: 2) {
-                        Text(entry.title).font(.subheadline.weight(.medium)).foregroundStyle(.appTextPrimary)
-                        Text(entry.detail).font(.caption).foregroundStyle(.appTextSecondary)
+                        Text(entry.title).font(.subheadline.weight(.medium)).foregroundStyle(Color.appTextPrimary)
+                        Text(entry.detail).font(.caption).foregroundStyle(Color.appTextSecondary)
                         Text(entry.date.formatted(.dateTime.month(.abbreviated).day().hour().minute()))
                             .font(.system(size: 10)).foregroundStyle(Color(red: 0.65, green: 0.65, blue: 0.68))
                     }
@@ -320,15 +320,15 @@ struct RepairTaskDetailView: View {
                 Spacer()
                 Image(systemName: "timer")
                     .font(.system(size: 52, weight: .light))
-                    .foregroundStyle(.appOrange)
+                    .foregroundStyle(Color.appOrange)
 
                 Text("Estimated Time to Complete")
                     .font(.title3.weight(.bold))
-                    .foregroundStyle(.appTextPrimary)
+                    .foregroundStyle(Color.appTextPrimary)
 
                 Text("Set how long you expect this repair to take.")
                     .font(.subheadline)
-                    .foregroundStyle(.appTextSecondary)
+                    .foregroundStyle(Color.appTextSecondary)
                     .multilineTextAlignment(.center)
                     .padding(.horizontal, 24)
 
@@ -349,7 +349,7 @@ struct RepairTaskDetailView: View {
                     .pickerStyle(.wheel)
                     .frame(maxWidth: .infinity)
                 }
-                .tint(.appOrange)
+                .tint(Color.appOrange)
                 .frame(height: 150)
 
                 Button {

@@ -37,7 +37,7 @@ enum RepairStaticData {
     // MARK: - Repair Tasks
     static var repairTasks: [RepairTask] = [
         RepairTask(
-            id: UUID(uuidString: "R1000001-0001-0001-0001-100000000001")!,
+            id: UUID(uuidString: "B1000001-0001-0001-0001-100000000001")!,
             assignedBy: "Admin – Raj Kumar",
             title: "Brake Pad Replacement",
             description: "Front and rear brake pads worn below minimum threshold. Immediate replacement required. Vehicle is restricted from long-haul routes until resolved.",
@@ -72,7 +72,7 @@ enum RepairStaticData {
             ]
         ),
         RepairTask(
-            id: UUID(uuidString: "R1000002-0002-0002-0002-100000000002")!,
+            id: UUID(uuidString: "B1000002-0002-0002-0002-100000000002")!,
             assignedBy: "Admin – Priya Nair",
             title: "Fuel Injector Leak",
             description: "Fuel leaking from injector rail O-ring. Vehicle is off-road. Diagnose, source seal kit, and repair.",
@@ -97,7 +97,7 @@ enum RepairStaticData {
             ]
         ),
         RepairTask(
-            id: UUID(uuidString: "R1000003-0003-0003-0003-100000000003")!,
+            id: UUID(uuidString: "B1000003-0003-0003-0003-100000000003")!,
             assignedBy: "Admin – Raj Kumar",
             title: "Engine Oil Change",
             description: "Overdue oil change. Replace engine oil and filter. Check all fluid levels and top up.",
@@ -119,7 +119,7 @@ enum RepairStaticData {
             ]
         ),
         RepairTask(
-            id: UUID(uuidString: "R1000004-0004-0004-0004-100000000004")!,
+            id: UUID(uuidString: "B1000004-0004-0004-0004-100000000004")!,
             assignedBy: "Admin – Priya Nair",
             title: "Alternator Replacement",
             description: "Battery warning light on. Alternator output below spec. Replace unit and verify charging system.",
@@ -146,7 +146,7 @@ enum RepairStaticData {
     // MARK: - Service Tasks
     static var serviceTasks: [ServiceTask] = [
         ServiceTask(
-            id: UUID(uuidString: "S1000001-0001-0001-0001-200000000001")!,
+            id: UUID(uuidString: "C1000001-0001-0001-0001-200000000001")!,
             vehicleId: UUID(uuidString: "A1B2C3D4-0001-0001-0001-000000000001")!,
             title: "6-Month Scheduled Service",
             description: "Complete 6-month preventive maintenance for Fleet Truck Alpha. Follow FMS checklist.",
@@ -166,7 +166,7 @@ enum RepairStaticData {
             createdAt: Calendar.current.date(byAdding: .day, value: -1, to: Date())!
         ),
         ServiceTask(
-            id: UUID(uuidString: "S1000002-0002-0002-0002-200000000002")!,
+            id: UUID(uuidString: "C1000002-0002-0002-0002-200000000002")!,
             vehicleId: UUID(uuidString: "A1B2C3D4-0003-0003-0003-000000000003")!,
             title: "Annual Full Inspection",
             description: "Annual service and RTO compliance inspection for Tanker Gamma.",

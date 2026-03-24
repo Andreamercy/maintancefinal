@@ -24,7 +24,7 @@ struct ServiceTaskListView: View {
                         Image(systemName: "number").font(.caption2)
                         Text("\(viewModel.filteredTasks.count)").font(.caption.weight(.bold))
                     }
-                    .foregroundStyle(.appOrange)
+                    .foregroundStyle(Color.appOrange)
                     .padding(.horizontal, 10).padding(.vertical, 5)
                     .background(Color.appOrange.opacity(0.1), in: Capsule())
                 }
@@ -56,7 +56,7 @@ struct ServiceTaskListView: View {
         } label: {
             Text(label)
                 .font(.system(size: 12, weight: .medium))
-                .foregroundStyle(isSelected ? .white : .appTextSecondary)
+                .foregroundStyle(isSelected ? .white : Color.appTextSecondary)
                 .padding(.horizontal, 14).padding(.vertical, 7)
                 .background(isSelected ? Color.appOrange : Color.appCardBg, in: Capsule())
                 .overlay(Capsule().strokeBorder(isSelected ? Color.clear : Color.appDivider, lineWidth: 0.5))
@@ -83,7 +83,7 @@ struct ServiceTaskListView: View {
             Image(systemName: "calendar.badge.checkmark")
                 .font(.system(size: 52, weight: .light))
                 .foregroundStyle(Color.appOrange.opacity(0.3))
-            Text("No service tasks").font(.subheadline).foregroundStyle(.appTextSecondary)
+            Text("No service tasks").font(.subheadline).foregroundStyle(Color.appTextSecondary)
             Spacer()
         }.frame(maxWidth: .infinity)
     }
@@ -106,11 +106,11 @@ struct ServiceTaskCard: View {
                 VStack(alignment: .leading, spacing: 3) {
                     Text(task.title)
                         .font(.system(size: 15, weight: .semibold))
-                        .foregroundStyle(.appTextPrimary)
+                        .foregroundStyle(Color.appTextPrimary)
                         .lineLimit(1)
                     if let v = vehicle {
                         Text("\(v.name) • \(v.licensePlate)")
-                            .font(.caption).foregroundStyle(.appTextSecondary)
+                            .font(.caption).foregroundStyle(Color.appTextSecondary)
                     }
                 }
                 Spacer()
@@ -124,9 +124,9 @@ struct ServiceTaskCard: View {
             // Progress bar
             VStack(alignment: .leading, spacing: 4) {
                 HStack {
-                    Text("Checklist").font(.caption.weight(.medium)).foregroundStyle(.appTextSecondary)
+                    Text("Checklist").font(.caption.weight(.medium)).foregroundStyle(Color.appTextSecondary)
                     Spacer()
-                    Text("\(checked)/\(total)").font(.caption.weight(.bold)).foregroundStyle(.appTextPrimary)
+                    Text("\(checked)/\(total)").font(.caption.weight(.bold)).foregroundStyle(Color.appTextPrimary)
                 }
                 GeometryReader { geo in
                     ZStack(alignment: .leading) {
@@ -147,7 +147,7 @@ struct ServiceTaskCard: View {
                     .foregroundStyle(available == parts ? .green : .orange)
                 Spacer()
                 Label(task.scheduledDate.formatted(.dateTime.month(.abbreviated).day()), systemImage: "calendar")
-                    .font(.caption).foregroundStyle(.appTextSecondary)
+                    .font(.caption).foregroundStyle(Color.appTextSecondary)
             }
         }
         .padding(14)
